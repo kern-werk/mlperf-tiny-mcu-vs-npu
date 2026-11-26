@@ -1,0 +1,169 @@
+{
+ "_source": "runs of 2026-11-19/20. NPU: Synaptics SL2619, Torq 2.3.0, wall ms = one iree.runtime call from Python, median of 500; npu_ms = NPU busy time from the driver. MCU: STM32H5F5 of the Arduino Ventuno Q (Cortex-M33, 240 MHz), TFLite Micro (Chirale_TensorFLowLite 2.0.0, CMSIS-NN), Arduino Zephyr core 0.56.3, static link mode, median of 100 runs after 10 warm-up. macs, weights: counted from the .tflite (conv, depthwise, fully connected). flash_o3: 'Sketch uses' at -O3 (model, test data, TFLite Micro and the core). arena: interpreter arena_used_bytes. check: outputs against the TFLite (LiteRT) reference on the same inputs; random int8 inputs except ic (CIFAR-10 test images).",
+ "models": [
+  {
+   "key": "ad",
+   "task": "Anomaly detection",
+   "model": "autoencoder",
+   "kb": 277,
+   "macs": 264192,
+   "weights": 264192,
+   "layers": 11,
+   "npu_ms": 0.56,
+   "npu_busy_ms": 0.1,
+   "os_ms": 4.984,
+   "o3_ms": 3.657,
+   "flash_o3": 478476,
+   "arena": 2596,
+   "check": "all values within 3 steps; 66% identical",
+   "n": 50,
+   "real": {
+    "npu": [
+     34000,
+     34000,
+     "windows, bit-exact"
+    ],
+    "mcu": [
+     680,
+     680,
+     "windows, \u00b15 steps"
+    ]
+   }
+  },
+  {
+   "key": "sww",
+   "task": "Wake word",
+   "model": "streaming CNN",
+   "kb": 75,
+   "macs": 826368,
+   "weights": 46040,
+   "layers": 12,
+   "npu_ms": 0.68,
+   "npu_busy_ms": 0.24,
+   "os_ms": 13.901,
+   "o3_ms": 10.665,
+   "flash_o3": 272172,
+   "arena": 16756,
+   "check": "same answer 50/50",
+   "n": 50,
+   "npu_note": "graph rewritten for Torq: sideways layout; the 1x10 depthwise as one-hot shift conv + 1x5 conv over 256 channels; last layer as a 1x1 conv (npu/sww/). Re-timed 20 Nov after the fix.",
+   "npu_check": "real recording: 282/282 windows, max 4 steps; random: 50/50, max 2 steps",
+   "real": {
+    "npu": [
+     282,
+     282,
+     "steps of a 10 s recording"
+    ],
+    "mcu": [
+     281,
+     282,
+     "steps"
+    ]
+   }
+  },
+  {
+   "key": "kws",
+   "task": "Keyword spotting",
+   "model": "DS-CNN",
+   "kb": 54,
+   "macs": 2656768,
+   "weights": 22016,
+   "layers": 15,
+   "npu_ms": 0.57,
+   "npu_busy_ms": 0.1,
+   "os_ms": 48.169,
+   "o3_ms": 37.938,
+   "flash_o3": 217348,
+   "arena": 24164,
+   "check": "same answer 50/50",
+   "n": 50,
+   "real": {
+    "npu": [
+     4890,
+     4890,
+     "test clips"
+    ],
+    "mcu": [
+     299,
+     300,
+     "clips"
+    ]
+   }
+  },
+  {
+   "key": "vww",
+   "task": "Person detection",
+   "model": "MobileNet",
+   "kb": 333,
+   "macs": 7489664,
+   "weights": 208112,
+   "layers": 33,
+   "npu_ms": 0.7,
+   "npu_busy_ms": 0.18,
+   "os_ms": 154.244,
+   "o3_ms": 119.782,
+   "flash_o3": 609140,
+   "arena": 101108,
+   "check": "same answer 5/5",
+   "n": 5,
+   "real": {
+    "npu": [
+     500,
+     500,
+     "photos"
+    ],
+    "mcu": [
+     100,
+     100,
+     "photos"
+    ]
+   }
+  },
+  {
+   "key": "ic",
+   "task": "Image classification",
+   "model": "ResNet-8",
+   "kb": 98,
+   "macs": 12501632,
+   "weights": 77360,
+   "layers": 18,
+   "npu_ms": 0.59,
+   "npu_busy_ms": 0.13,
+   "os_ms": 238.039,
+   "o3_ms": 166.554,
+   "flash_o3": 390716,
+   "arena": 55188,
+   "check": "same answer 49/50",
+   "n": 50,
+   "real": {
+    "npu": [
+     1000,
+     1000,
+     "photos"
+    ],
+    "mcu": [
+     49,
+     50,
+     "photos"
+    ]
+   }
+  }
+ ],
+ "limits": {
+  "sketch_flash": 1048576,
+  "sketch_ram": 131072,
+  "chip_flash": 4194304
+ },
+ "vww_coco": {
+  "_source": "data/vww_coco.py: 250 person + 250 no-person COCO val2017 photos (person box >= 0.5% of the image), 96x96 bilinear, seed 0",
+  "reference_acc_500": 0.822,
+  "npu_agree_500": 500,
+  "npu_acc_500": 0.822,
+  "mcu_agree_100": 100,
+  "mcu_acc_100": 0.91,
+  "reference_acc_first100": 0.91,
+  "mcu_maxdiff": 6,
+  "npu_maxdiff": 2
+ },
+ "_real_source": "real inputs, 20 Nov 2026: data/ (audio_kws_sww.py, ad_toycar_auc.py, ad_toycar_subset.py, vww_show.py) and analysis/pack_figures.py; MCU sketches kw_kwsr, kw_swwr, kw_adr0/1, kw_vwws, kw_vwwc0-4"
+}

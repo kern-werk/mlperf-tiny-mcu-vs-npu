@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 506" width="1000" height="506" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Courier New', monospace">
+<defs><pattern id="0292" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 L0 0 0 40" fill="none" stroke="#dfe4e7" stroke-width="1"/></pattern><marker id="arr14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa0a6"/></marker></defs>
+<rect width="1000" height="506" fill="#eceff1"/>
+<rect width="1000" height="506" fill="url(#0292)"/>
+<text x="28" y="40" font-size="21" fill="#1a1a1a" text-anchor="start" font-weight="bold">Time per inference</text>
+<text x="28" y="63" font-size="13" fill="#6b7280" text-anchor="start">same five models, log scale; lower work at the top</text>
+<circle cx="34.0" cy="88.0" r="5.5" fill="#00b894" stroke="#ffffff" stroke-width="1.5"/>
+<text x="46" y="92" font-size="11" fill="#1a1a1a" text-anchor="start">SL2619 NPU, one call</text>
+<circle cx="210.0" cy="88.0" r="4.5" fill="#ffffff" stroke="#00b894" stroke-width="1.8"/>
+<text x="222" y="92" font-size="11" fill="#1a1a1a" text-anchor="start">NPU busy</text>
+<rect x="301.3" y="82.5" width="11.0" height="11.0" rx="2" fill="#3a6ea5" stroke="#ffffff"/>
+<text x="319" y="92" font-size="11" fill="#1a1a1a" text-anchor="start">STM32H5, -O3</text>
+<rect x="425.5" y="83.5" width="9.0" height="9.0" rx="2" fill="#ffffff" stroke="#3a6ea5" stroke-width="1.6"/>
+<text x="442" y="92" font-size="11" fill="#1a1a1a" text-anchor="start">STM32H5, -Os</text>
+<line x1="253.9" y1="116" x2="253.9" y2="426" stroke="#dfe4e7"/>
+<text x="254" y="444" font-size="11" fill="#6b7280" text-anchor="middle">0.1 ms</text>
+<line x1="418.5" y1="116" x2="418.5" y2="426" stroke="#dfe4e7"/>
+<text x="418" y="444" font-size="11" fill="#6b7280" text-anchor="middle">1 ms</text>
+<line x1="583.0" y1="116" x2="583.0" y2="426" stroke="#dfe4e7"/>
+<text x="583" y="444" font-size="11" fill="#6b7280" text-anchor="middle">10 ms</text>
+<line x1="747.5" y1="116" x2="747.5" y2="426" stroke="#dfe4e7"/>
+<text x="747" y="444" font-size="11" fill="#6b7280" text-anchor="middle">100 ms</text>
+<line x1="912.0" y1="116" x2="912.0" y2="426" stroke="#dfe4e7"/>
+<text x="912" y="444" font-size="11" fill="#6b7280" text-anchor="middle">1 s</text>
+<rect x="747.5" y="116.0" width="164.5" height="310.0" rx="0" fill="#d9822b" fill-opacity="0.06"/>
+<text x="908" y="129" font-size="10" fill="#d9822b" text-anchor="end">under 10 per second</text>
+<text x="28" y="145" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="bold">Anomaly detection</text>
+<text x="28" y="162" font-size="11" fill="#6b7280" text-anchor="start">0.26 M multiply-adds</text>
+<line x1="377.0" y1="147.0" x2="511.1" y2="147.0" stroke="#c9d8ea" stroke-width="3"/>
+<circle cx="253.9" cy="147.0" r="4.5" fill="#ffffff" stroke="#00b894" stroke-width="1.8"/>
+<circle cx="377.0" cy="147.0" r="6.5" fill="#00b894" stroke="#ffffff" stroke-width="1.5"/>
+<text x="377" y="169" font-size="10" fill="#00785a" text-anchor="middle">0.56 ms</text>
+<text x="444" y="140" font-size="11" fill="#2c5585" text-anchor="middle" font-weight="bold">×7</text>
+<rect x="528.7" y="142.5" width="9.0" height="9.0" rx="2" fill="#ffffff" stroke="#3a6ea5" stroke-width="1.6"/>
+<rect x="504.6" y="140.5" width="13.0" height="13.0" rx="2" fill="#3a6ea5" stroke="#ffffff"/>
+<text x="511" y="169" font-size="10" fill="#2c5585" text-anchor="middle">3.7 ms</text>
+<text x="28" y="207" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="bold">Wake word</text>
+<text x="28" y="224" font-size="11" fill="#6b7280" text-anchor="start">0.83 M multiply-adds</text>
+<line x1="28" y1="178.0" x2="972" y2="178.0" stroke="#dfe4e7" stroke-dasharray="2 3"/>
+<line x1="390.9" y1="209.0" x2="587.6" y2="209.0" stroke="#c9d8ea" stroke-width="3"/>
+<circle cx="316.5" cy="209.0" r="4.5" fill="#ffffff" stroke="#00b894" stroke-width="1.8"/>
+<circle cx="390.9" cy="209.0" r="6.5" fill="#00b894" stroke="#ffffff" stroke-width="1.5"/>
+<text x="391" y="231" font-size="10" fill="#00785a" text-anchor="middle">0.68 ms</text>
+<text x="391" y="244" font-size="9" fill="#6b7280" text-anchor="middle">after a rewrite</text>
+<text x="489" y="202" font-size="11" fill="#2c5585" text-anchor="middle" font-weight="bold">×16</text>
+<rect x="602.0" y="204.5" width="9.0" height="9.0" rx="2" fill="#ffffff" stroke="#3a6ea5" stroke-width="1.6"/>
+<rect x="581.1" y="202.5" width="13.0" height="13.0" rx="2" fill="#3a6ea5" stroke="#ffffff"/>
+<text x="588" y="231" font-size="10" fill="#2c5585" text-anchor="middle">10.7 ms</text>
+<text x="28" y="269" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="bold">Keyword spotting</text>
+<text x="28" y="286" font-size="11" fill="#6b7280" text-anchor="start">2.7 M multiply-adds</text>
+<line x1="28" y1="240.0" x2="972" y2="240.0" stroke="#dfe4e7" stroke-dasharray="2 3"/>
+<line x1="378.3" y1="271.0" x2="678.2" y2="271.0" stroke="#c9d8ea" stroke-width="3"/>
+<circle cx="253.9" cy="271.0" r="4.5" fill="#ffffff" stroke="#00b894" stroke-width="1.8"/>
+<circle cx="378.3" cy="271.0" r="6.5" fill="#00b894" stroke="#ffffff" stroke-width="1.5"/>
+<text x="378" y="293" font-size="10" fill="#00785a" text-anchor="middle">0.57 ms</text>
+<text x="528" y="264" font-size="11" fill="#2c5585" text-anchor="middle" font-weight="bold">×67</text>
+<rect x="690.8" y="266.5" width="9.0" height="9.0" rx="2" fill="#ffffff" stroke="#3a6ea5" stroke-width="1.6"/>
+<rect x="671.7" y="264.5" width="13.0" height="13.0" rx="2" fill="#3a6ea5" stroke="#ffffff"/>
+<text x="678" y="293" font-size="10" fill="#2c5585" text-anchor="middle">38 ms</text>
+<text x="28" y="331" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="bold">Person detection</text>
+<text x="28" y="348" font-size="11" fill="#6b7280" text-anchor="start">7.5 M multiply-adds</text>
+<line x1="28" y1="302.0" x2="972" y2="302.0" stroke="#dfe4e7" stroke-dasharray="2 3"/>
+<line x1="393.0" y1="333.0" x2="760.4" y2="333.0" stroke="#c9d8ea" stroke-width="3"/>
+<circle cx="295.9" cy="333.0" r="4.5" fill="#ffffff" stroke="#00b894" stroke-width="1.8"/>
+<circle cx="393.0" cy="333.0" r="6.5" fill="#00b894" stroke="#ffffff" stroke-width="1.5"/>
+<text x="393" y="355" font-size="10" fill="#00785a" text-anchor="middle">0.70 ms</text>
+<text x="577" y="326" font-size="11" fill="#2c5585" text-anchor="middle" font-weight="bold">×171</text>
+<rect x="773.9" y="328.5" width="9.0" height="9.0" rx="2" fill="#ffffff" stroke="#3a6ea5" stroke-width="1.6"/>
+<rect x="753.9" y="326.5" width="13.0" height="13.0" rx="2" fill="#3a6ea5" stroke="#ffffff"/>
+<text x="760" y="355" font-size="10" fill="#2c5585" text-anchor="middle">120 ms</text>
+<text x="28" y="393" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="bold">Image classification</text>
+<text x="28" y="410" font-size="11" fill="#6b7280" text-anchor="start">12.5 M multiply-adds</text>
+<line x1="28" y1="364.0" x2="972" y2="364.0" stroke="#dfe4e7" stroke-dasharray="2 3"/>
+<line x1="380.8" y1="395.0" x2="783.9" y2="395.0" stroke="#c9d8ea" stroke-width="3"/>
+<circle cx="272.7" cy="395.0" r="4.5" fill="#ffffff" stroke="#00b894" stroke-width="1.8"/>
+<circle cx="380.8" cy="395.0" r="6.5" fill="#00b894" stroke="#ffffff" stroke-width="1.5"/>
+<text x="381" y="417" font-size="10" fill="#00785a" text-anchor="middle">0.59 ms</text>
+<text x="582" y="388" font-size="11" fill="#2c5585" text-anchor="middle" font-weight="bold">×282</text>
+<rect x="804.9" y="390.5" width="9.0" height="9.0" rx="2" fill="#ffffff" stroke="#3a6ea5" stroke-width="1.6"/>
+<rect x="777.4" y="388.5" width="13.0" height="13.0" rx="2" fill="#3a6ea5" stroke="#ffffff"/>
+<text x="784" y="417" font-size="10" fill="#2c5585" text-anchor="middle">167 ms</text>
+<text x="28" y="472" font-size="11" fill="#6b7280" text-anchor="start">×: STM32H5 at -O3 against one NPU call; NPU busy: the time the NPU itself works</text>
+<text x="900" y="494" font-size="12" fill="#00b894" text-anchor="start">※</text>
+<text x="914" y="494" font-size="12" fill="#1a1a1a" text-anchor="start">Kernwerk</text>
+</svg>

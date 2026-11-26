@@ -1,0 +1,7 @@
+# host side: inputs, LiteRT reference, figures
+numpy
+ai-edge-litert
+librosa
+pillow
+# NPU compiler (x86-64 Linux, Python 3.12), in its own venv:
+#   pip install "torq-compiler[onnx,tflite]==2.3.0" "torq-runtime==2.3.0"

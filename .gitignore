@@ -1,0 +1,9 @@
+downloads/
+models/
+io/
+build/
+out/
+sketches/
+__pycache__/
+*.vmfb
+docs/img/*-sm.svg
